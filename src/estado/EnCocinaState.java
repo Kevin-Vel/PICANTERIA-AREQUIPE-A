@@ -1,4 +1,4 @@
-// Patrón State – Estado Concreto (SRP: solo gestiona lo que ocurre cuando está En Cocina)
+// Patrón State
 package estado;
 
 import modelo.Pedido;
@@ -19,7 +19,7 @@ public class EnCocinaState implements EstadoPedido {
 
     @Override
     public void entregar(Pedido pedido) {
-        System.out.println("[AVISO] Pedido #" + pedido.getCodigo()
+        System.out.println(" Pedido #" + pedido.getCodigo()
                 + " está EN_COCINA: espere a que esté LISTO para entregar.");
     }
 

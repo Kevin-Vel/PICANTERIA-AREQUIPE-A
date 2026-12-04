@@ -1,4 +1,4 @@
-// Patrón State – Estado Concreto (SRP: solo gestiona lo que ocurre cuando está Listo)
+// Patrón State
 package estado;
 
 import modelo.Pedido;

@@ -1,4 +1,4 @@
-// GRASP – Experto en información (calcula su propio total con sus datos y constante de IGV)
+// GRASP –
 package modelo;
 
 import estado.EstadoPedido;

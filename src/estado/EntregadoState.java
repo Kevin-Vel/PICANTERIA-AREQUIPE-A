@@ -1,4 +1,4 @@
-// Patrón State – Estado Concreto (SRP: estado final del ciclo del pedido)
+// Patrón State
 package estado;
 
 import modelo.Pedido;
