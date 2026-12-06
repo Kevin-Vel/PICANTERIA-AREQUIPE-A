@@ -1,36 +1,40 @@
 package controlador;
 
-import controlador.PedidoControlador;
+import modelo.Pedido;
 import notificaciones.ClienteObservador;
 import notificaciones.CocinaObservador;
 import notificaciones.SujetoNotificacionPedido;
 
+/**
+ * Main de prueba del Integrante 4: Observer + Controlador.
+ */
 public class MainAvisosYControlador {
     public static void main(String[] args) {
         System.out.println("=== INICIANDO PRUEBA ===");
 
-        // 1. Instanciamos el Sujeto (El que avisa)
+        // 1. Sujeto (el que avisa)
         SujetoNotificacionPedido sujeto = new SujetoNotificacionPedido();
 
-        // 2. Instanciamos los Observadores (Los que reciben el aviso)
-        CocinaObservador cocina = new CocinaObservador("Parrilla Central");
-        ClienteObservador cliente = new ClienteObservador("Kevin");
+        // 2. Observadores (los que reciben el aviso) y suscripción
+        sujeto.suscribir(new CocinaObservador("Parrilla Central"));
+        sujeto.suscribir(new ClienteObservador("Kevin"));
 
-        // 3. Los suscribimos al Sujeto
-        sujeto.suscribir(cocina);
-        sujeto.suscribir(cliente);
-
-        // 4. Instanciamos el Controlador
+        // 3. Controlador
         PedidoControlador controlador = new PedidoControlador(sujeto);
 
-        // 5. Simulamos las llamadas del usuario al controlador
-        // Imagina que el pedido pasa de "pendiente" a "en preparacion"
+        // 4. Avisos directos (sin Pedido)
+        System.out.println("\n>>> Avisos directos");
         controlador.procesarCambioEstado("PED-001", "Mesa 4", "pendiente", "en preparacion");
-
-        // Ahora pasa a "listo"
         controlador.procesarCambioEstado("PED-001", "Mesa 4", "en preparacion", "listo");
-
-        // Ahora a "entregado"
         controlador.procesarCambioEstado("PED-001", "Mesa 4", "listo", "entregado");
+
+        // 5. El controlador moviendo un Pedido real (State + Observer)
+        System.out.println("\n>>> Con un Pedido real");
+        Pedido pedido = new Pedido("PED-002", "Mesa 7", "Kevin");
+        pedido.agregarPrecioItem(18.00);
+        controlador.preparar(pedido);
+        controlador.marcarListo(pedido);
+        controlador.entregar(pedido);
+        controlador.entregar(pedido); // ya entregado: no hay aviso nuevo
     }
 }

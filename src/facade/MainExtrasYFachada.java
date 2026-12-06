@@ -1,7 +1,8 @@
+package facade;
+
 import extras.ChichaGuinapo;
 import extras.PapaPastel;
 import extras.QuesoExtra;
-import facade.PicanteriaFacade;
 import platos.Plato;
 import platos.PlatoFactory;
 

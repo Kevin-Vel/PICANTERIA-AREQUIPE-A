@@ -19,7 +19,7 @@ public class EnCocinaState implements EstadoPedido {
 
     @Override
     public void entregar(Pedido pedido) {
-        System.out.println(" Pedido #" + pedido.getCodigo()
+        System.out.println("[AVISO] Pedido #" + pedido.getCodigo()
                 + " está EN_COCINA: espere a que esté LISTO para entregar.");
     }
 

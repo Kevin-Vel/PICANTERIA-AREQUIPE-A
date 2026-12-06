@@ -1,14 +1,13 @@
-// GRASP –
+// GRASP – Experto en información: el Pedido calcula su propio total con sus datos
 package modelo;
 
+import config.ConfiguracionPicanteria;
 import estado.EstadoPedido;
 import estado.PendienteState;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
-    private static final double IGV_PERU = 0.18;
-
     private final String codigo;
     private final String mesa;
     private final String cliente;
@@ -38,7 +37,7 @@ public class Pedido {
 
     public double calcularTotalConIgv() {
         double subtotal = calcularSubtotal();
-        return subtotal + (subtotal * IGV_PERU);
+        return subtotal + (subtotal * ConfiguracionPicanteria.getInstance().getIgv());
     }
 
     public void preparar() {
