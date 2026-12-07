@@ -16,13 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * Main avanzado: menú interactivo para rellenar los datos desde la consola.
- * Usa los mismos 6 patrones del proyecto:
- *  Singleton (config), Factory + Decorator + Facade (armar platos),
- *  State (estados del pedido) y Observer (avisos a cocina y cliente),
- *  con PedidoControlador (GRASP Controlador).
- */
 public class Main_Avanzado {
 
     private static final String[] PLATOS = {"rocoto", "chupe", "adobo"};
