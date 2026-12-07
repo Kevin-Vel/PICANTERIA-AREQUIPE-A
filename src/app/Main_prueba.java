@@ -22,7 +22,7 @@ import platos.Plato;
  *  GRASP: Creador (fábrica), Experto en información (Pedido calcula su total),
  *         Controlador (PedidoControlador coordina las acciones).
  */
-public class Main {
+public class Main_prueba {
 
     public static void main(String[] args) {
 
